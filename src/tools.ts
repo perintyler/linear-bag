@@ -40,6 +40,7 @@ export const ticketGet = defineTool({
   schema: {
     identifier: z.string().describe("Ticket identifier (e.g. BAR-123)"),
   },
+  paths: [],
   handler: async ({ identifier }) => {
     return (await getService()).getTicket(identifier);
   },
@@ -83,6 +84,7 @@ Examples:
     limit: z.number().min(1).max(100).optional().describe("Max results (default: 50)"),
     include_completed: z.boolean().optional().describe("Include completed tickets (default: false)"),
   },
+  paths: [],
   handler: async ({ team, assignee, status, label, project, limit, include_completed }) => {
     const tickets = await (await getService()).listTickets({
       team,
@@ -112,6 +114,7 @@ export const ticketSearch = defineTool({
     query: z.string().describe("Search query"),
     limit: z.number().min(1).max(100).optional().describe("Max results (default: 20)"),
   },
+  paths: [],
   handler: async ({ query, limit }) => {
     const tickets = await (await getService()).searchTickets(query, limit);
     return { count: tickets.length, tickets };
@@ -132,6 +135,7 @@ export const ticketListComments = defineTool({
   schema: {
     identifier: z.string().describe("Ticket identifier (e.g. BAR-123)"),
   },
+  paths: [],
   handler: async ({ identifier }) => {
     const comments = await (await getService()).listComments(identifier);
     return { count: comments.length, comments };
@@ -155,6 +159,7 @@ export const ticketListStatuses = defineTool({
   schema: {
     team: z.string().describe("Team key (e.g. BAR)"),
   },
+  paths: [],
   handler: async ({ team }) => {
     return (await getService()).listStatuses(team);
   },
@@ -172,6 +177,7 @@ export const ticketListTeams = defineTool({
   name: "ticket_list_teams",
   description: "List all teams in the workspace.",
   schema: {},
+  paths: [],
   handler: async () => {
     return (await getService()).listTeams();
   },
@@ -191,6 +197,7 @@ export const ticketListLabels = defineTool({
   schema: {
     team: z.string().optional().describe("Team key to filter labels"),
   },
+  paths: [],
   handler: async ({ team }) => {
     return (await getService()).listLabels(team);
   },
@@ -210,6 +217,7 @@ export const ticketGetProject = defineTool({
   schema: {
     name: z.string().describe("Project name (partial match)"),
   },
+  paths: [],
   handler: async ({ name }) => {
     return (await getService()).getProject(name);
   },
@@ -226,6 +234,7 @@ export const ticketGetCycle = defineTool({
     current: z.boolean().optional().describe("Get current active cycle (default)"),
     number: z.number().optional().describe("Get specific cycle by number"),
   },
+  paths: [],
   handler: async ({ team, current, number }) => {
     return (await getService()).getCycle(team, { current: current ?? !number, number });
   },
@@ -240,6 +249,7 @@ export const ticketListMilestones = defineTool({
   schema: {
     project: z.string().describe("Project name (partial match)"),
   },
+  paths: [],
   handler: async ({ project }) => {
     return (await getService()).listMilestones(project);
   },
@@ -261,6 +271,7 @@ export const ticketDeleteMilestone = defineTool({
   schema: {
     id: z.string().describe("Milestone id (UUID)"),
   },
+  paths: [],
   handler: async ({ id }) => {
     return (await getService()).deleteMilestone(id);
   },
@@ -277,6 +288,7 @@ export const ticketingStatus = defineTool({
   name: "ticketing_status",
   description: "Check ticketing API connectivity and workspace info.",
   schema: {},
+  paths: [],
   handler: async () => {
     const hasKey = !!(await Barry.bag("linear").secret("LINEAR_API_KEY"));
     if (!hasKey) {
@@ -316,6 +328,7 @@ Examples:
     description: z.string().optional().describe("New description (markdown)"),
     label: z.string().optional().describe("Set label by name"),
   },
+  paths: [],
   handler: async ({ identifier, status, assignee, priority, title, description, label }) => {
     return (await getService()).updateTicket(identifier, { status, assignee, priority, title, description, label });
   },
@@ -335,6 +348,7 @@ export const ticketAddComment = defineTool({
     identifier: z.string().describe("Ticket identifier (e.g. BAR-123)"),
     body: z.string().describe("Comment body (markdown)"),
   },
+  paths: [],
   handler: async ({ identifier, body }) => {
     return (await getService()).addComment(identifier, body);
   },
@@ -361,6 +375,7 @@ Examples:
     label: z.string().optional().describe("Label name"),
     parent: z.string().optional().describe("Parent ticket identifier for sub-issues"),
   },
+  paths: [],
   handler: async ({ title, team, description, status, assignee, priority, label, parent }) => {
     return (await getService()).createTicket({ title, team, description, status, assignee, priority, label, parent });
   },
